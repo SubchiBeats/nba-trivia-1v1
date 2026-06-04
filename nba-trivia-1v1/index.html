@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NBA Trivia 1v1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar compact-card">
+      <div>
+        <p class="eyebrow">Sahib Singh Presents</p>
+        <h1>NBA Trivia 1v1</h1>
+      </div>
+      <div class="top-actions">
+        <button id="menuBtn" class="ghost-btn" type="button">Menu</button>
+        <button id="soundBtn" class="ghost-btn" type="button" aria-pressed="true">SFX On</button>
+        <button id="cheerBtn" class="ghost-btn" type="button" aria-pressed="true">Cheer On</button>
+      </div>
+    </header>
+
+    <section class="hud compact-card" aria-label="Score and timer">
+      <article class="hud-card blue"><span>You</span><strong id="userScore">0</strong></article>
+      <article class="hud-card center"><span>Q</span><strong><b id="questionNumber">1</b>/<b id="totalQuestions">10</b></strong></article>
+      <article class="hud-card timer"><span>Shot Clock</span><strong id="shotClockValue">24</strong></article>
+      <article class="hud-card red"><span>CPU</span><strong id="cpuScore">0</strong></article>
+    </section>
+
+    <section class="game-layout">
+      <section class="court-panel compact-card">
+        <div id="court" class="court" aria-label="Pixel 1v1 basketball court">
+          <div class="arena-lights"></div>
+          <div id="audience" class="audience" aria-hidden="true">
+            <div class="row row-a"></div>
+            <div class="row row-b"></div>
+            <div class="row row-c"></div>
+          </div>
+          <div class="court-lines"></div>
+          <div class="paint left-paint"></div>
+          <div class="paint right-paint"></div>
+
+          <div id="courtClock" class="court-clock">24</div>
+
+          <div class="center-logo" aria-hidden="true">
+            <div class="center-logo-circle">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                <rect x="25" y="8" width="14" height="8" fill="#ffd86a"/><rect x="29" y="4" width="6" height="4" fill="#ffe89d"/>
+                <rect x="23" y="16" width="18" height="10" fill="#ffca3a"/><rect x="21" y="26" width="22" height="6" fill="#d69b18"/>
+                <rect x="27" y="32" width="10" height="12" fill="#ffd86a"/><rect x="22" y="44" width="20" height="6" fill="#ffca3a"/>
+                <rect x="19" y="50" width="26" height="6" fill="#d69b18"/><rect x="17" y="56" width="30" height="4" fill="#8f650d"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hoop left-hoop" id="leftHoop" aria-hidden="true"><div class="backboard"></div><div class="rim"></div><div class="net"></div></div>
+          <div class="hoop right-hoop" id="rightHoop" aria-hidden="true"><div class="backboard"></div><div class="rim"></div><div class="net"></div></div>
+
+          <div id="player" class="pixel-player player-blue" aria-label="Your fictional basketball player">
+            <div class="sprite"><div class="head"></div><div class="hair"></div><div class="torso"><span>23</span></div><div class="arm arm-l"></div><div class="arm arm-r"></div><div class="leg leg-l"></div><div class="leg leg-r"></div><div class="shoe shoe-l"></div><div class="shoe shoe-r"></div><div class="hand-ball"></div></div>
+          </div>
+          <div id="cpu" class="pixel-player player-red" aria-label="CPU fictional basketball player">
+            <div class="sprite"><div class="head"></div><div class="hair"></div><div class="torso"><span>07</span></div><div class="arm arm-l"></div><div class="arm arm-r"></div><div class="leg leg-l"></div><div class="leg leg-r"></div><div class="shoe shoe-l"></div><div class="shoe shoe-r"></div><div class="hand-ball"></div></div>
+          </div>
+
+          <div id="shotBall" class="shot-ball hidden" aria-hidden="true"></div>
+          <div id="playText" class="play-text">TIP OFF</div>
+          <div id="scoreBurst" class="score-burst hidden" aria-hidden="true">+1</div>
+        </div>
+      </section>
+
+      <section class="question-card compact-card" aria-live="polite">
+        <div class="question-topline">
+          <p id="metaLine" class="meta-line"></p>
+          <p id="streakLine" class="streak-line">Streak 0</p>
+        </div>
+        <h2 id="questionText">Loading question...</h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback"></div>
+        <button id="nextBtn" class="primary-btn hidden" type="button">Next Question</button>
+      </section>
+
+      <aside class="side-panel compact-card">
+        <button id="newGameBtn" class="primary-btn full" type="button">Start New Game</button>
+        <button id="pauseBtn" class="ghost-btn full" type="button">Pause</button>
+
+        <details class="settings-box" open>
+          <summary>Game Settings</summary>
+          <div class="filter-grid">
+            <label>Difficulty
+              <select id="difficultyFilter"><option value="all">All</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+            </label>
+            <label>Era
+              <select id="eraFilter"><option value="all">All eras</option><option value="1950s">1950s</option><option value="1960s">1960s</option><option value="1970s">1970s</option><option value="1980s">1980s</option><option value="1990s">1990s</option><option value="2000s">2000s</option><option value="2010s">2010s</option><option value="2020s">2020s</option></select>
+            </label>
+            <label>Length
+              <select id="lengthFilter"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="9999">All matching</option></select>
+            </label>
+            <label>Shot Clock
+              <select id="timerFilter"><option value="24">24 seconds</option><option value="14">14 seconds</option><option value="0">None</option></select>
+            </label>
+          </div>
+        </details>
+
+        <div class="mini-stats">
+          <div><span>Correct</span><strong id="correctCount">0</strong></div>
+          <div><span>Wrong</span><strong id="wrongCount">0</strong></div>
+          <div><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+          <div><span>Pool</span><strong id="matchingCount">0</strong></div>
+        </div>
+
+        <div class="meter-box">
+          <div><span>Crowd</span><strong id="crowdLevel">Quiet</strong></div>
+          <div class="meter-track"><div id="crowdBar" class="crowd-bar"></div></div>
+        </div>
+        <p id="commentaryText" class="commentary">Welcome to NBA Trivia 1v1.</p>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="startDialog" class="start-dialog">
+    <p class="eyebrow">Sahib Singh Presents</p>
+    <h2>NBA Trivia 1v1</h2>
+    <p>Pick a shot clock, choose an era, and score buckets by answering NBA trivia.</p>
+    <button id="startFromDialogBtn" class="primary-btn full" type="button">Start Game</button>
+    <button id="closeStartBtn" class="ghost-btn full" type="button">Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
