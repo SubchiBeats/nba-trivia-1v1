@@ -1,0 +1,6 @@
+# Static site — no build step.
+# Netlify publishes the repo root as-is (no compile, minimal deploy cost).
+# The root index.html redirects to /nba-trivia-1v1/ where the game lives.
+[build]
+  command = ""
+  publish = "."

@@ -1,12 +1,12 @@
 # NBA Trivia 1v1
 
-[![Play now](https://img.shields.io/badge/▶%20Play%20now-sahibsnbatrivia.netlify.app-ffca3a?style=flat-square)](https://sahibsnbatrivia.netlify.app/)
+[![Play now](https://img.shields.io/badge/▶%20Play%20now-subchibeats.github.io-ffca3a?style=flat-square)](https://subchibeats.github.io/nba-trivia-1v1/)
 [![Made with](https://img.shields.io/badge/Built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-111?style=flat-square)](#tech-stack)
 [![No dependencies](https://img.shields.io/badge/Dependencies-0-2ea44f?style=flat-square)](#tech-stack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-> **🏀 Play it in your browser: https://sahibsnbatrivia.netlify.app/**
-> &nbsp;·&nbsp; mirror: https://subchibeats.github.io/nba-trivia-1v1/
+> **🏀 Play it in your browser: https://subchibeats.github.io/nba-trivia-1v1/**
+> &nbsp;·&nbsp; also at https://sahibsnbatrivia.netlify.app/
 
 A fast, arcade-styled **basketball trivia game** where you go head-to-head against
 the CPU. Every correct answer sends your pixel player driving to the rim for a
@@ -22,7 +22,7 @@ static files.
 
 ## Demo / Screenshots
 
-**🏀 Play now:** https://sahibsnbatrivia.netlify.app/
+**🏀 Play now:** https://subchibeats.github.io/nba-trivia-1v1/
 
 | Start screen | In-game |
 |--------------|---------|
@@ -129,7 +129,7 @@ Released under the [MIT License](LICENSE).
 Made by **Sahib Singh** — I build websites and creative, dependency-free web
 apps (games, tools, interactive pages) from scratch.
 
-- 🏀 Play it: https://sahibsnbatrivia.netlify.app/
+- 🏀 Play it: https://subchibeats.github.io/nba-trivia-1v1/ &nbsp;·&nbsp; https://sahibsnbatrivia.netlify.app/
 - 📸 Instagram: [@subchibeats](https://instagram.com/subchibeats)
 - ✉️ Web work: `subchibeats@gmail.com`
 
